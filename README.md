@@ -51,6 +51,6 @@ Building fast, scalable web apps and AI-integrated products with **React, Next.j
 
 ### 📊 GitHub Stats
 <p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=your-username&show_icons=true&theme=tokyonight&hide_border=true&bg_color=000000" height="150" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=your-username&layout=compact&theme=tokyonight&hide_border=true&bg_color=000000" height="150" />
+  <img src="https://github-readme-stats.vercel.app/api?username=rishabhjn13&show_icons=true&theme=tokyonight&hide_border=true&bg_color=000000" height="150" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=rishabhjn13&layout=compact&theme=tokyonight&hide_border=true&bg_color=000000" height="150" />
 </p>
