@@ -33,13 +33,13 @@ const ArrowDownIcon = () => (
 
 const techStack = [
     'React', 'Next.js', 'TypeScript', 'Node.js',
-    'PostgreSQL', 'Docker', 'Tailwind', 'AWS',
+    'PostgreSQL', 'Firestore', 'Tailwind', 'AWS',
 ];
 
 const stats = [
-    { num: '3+', label: 'Years exp.' },
-    { num: '24', label: 'Projects shipped' },
-    { num: '12', label: 'Clients served' },
+    { num: '4+', label: 'Years exp.' },
+    { num: '8', label: 'Projects shipped' },
+    { num: '2', label: 'Clients served' },
 ];
 
 const crosshairs = [
@@ -237,12 +237,13 @@ export default function Hero() {
                                 Currently building
                             </div>
                             <div className="font-medium text-[#0f0f0f] tracking-tight" style={{ fontSize: '13.5px' }}>
-                                Smart Parking Slot Rental & Availability Platform
+                                PDF-RAG Chat App
                             </div>
                             <div className="mt-1" style={{ fontSize: '12px', color: '#999', lineHeight: 1.5 }}>
-                                A web application that allows users to find and rent available parking slots in real-time, with features like slot availability tracking, booking management, and payment integration.
+                                A Retrieval-Augmented Generation chat app that lets users upload PDFs and ask natural-language questions, returning fast, context-grounded answers with reduced hallucinations.
                             </div>
                         </div>
+
 
                         {/* Card actions */}
                         <div className="flex gap-2">

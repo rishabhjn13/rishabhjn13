@@ -19,32 +19,35 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "mr-veggies-quick-commerce-store",
-    title: "Mr Veggies Store",
-    tagline: "Lightweight e-commerce store with user dashboard",
+    slug: "crewbasket-collaborative-quick-commerce-store",
+    title: "Crewbasket",
+    tagline: "Collaborative Quick-Commerce Platform",
     description:
-      "This portfolio project is a quick-commerce store built using Next.js, Zustand, and Firebase. It allows users to browse and purchase fresh vegetables, fruits and other daily products online. The application provides a seamless shopping experience with features such as product listing, shopping cart, and user authentication.",
+      "A full-stack quick-commerce and collaborative shopping platform built with Next.js (App Router), Zustand, and Amazon DynamoDB. Shop solo or create shared baskets, invite friends with a code, manage roles, and check out seamlessly.",
     year: "2026",
     role: "Full Stack Developer",
     status: "Live",
     tags: ["Fuse.js", "NoSQL", "Easy-to-Operate"],
-    stack: ["Next.js", "TypeScript", "Firestore", "Fuse.js"],
-    liveUrl: "https://mr-veggies.vercel.app/",
-    githubUrl: "https://github.com/rishabhjn13/MrVeggies",
+    stack: ["Next.js", "TypeScript", "AWS", "DynamoDB", "Cognito", "Fuse.js"],
+    liveUrl: "https://crewbasket.vercel.app/",
+    githubUrl: "https://github.com/rishabhjn13/CrewBasket",
     highlights: [
-      "Browse and purchase fresh vegetables, fruits, and daily essentials online",
-      "Zustand-powered cart with persistent state across sessions",
-      "Firebase authentication with secure user dashboard",
-      "Optimised product search using Fuse.js fuzzy matching",
+      "Solo & Shared Baskets: Create personal baskets or shared crew baskets with unique invite codes.",
+      "Join via Invite Code: Join existing shared baskets directly from the baskets modal using a shareable code.",
+      "Role-Based Access Control: Maintain permissions across owner, member, and viewer roles on both API routes and UI.",
+      "State Management: Powered by Zustand (useBasketStore & useBasketsStore) with optimistic updates and automatic rollback on failure.",
+      "Product Catalog: Searchable catalog seeded from Kaggle datasets with pricing, discounts, and product imagery."
     ],
     accent: "bg-[#111]",
     accentHex: "#111111",
     index: "01",
     images: [
-      "https://github.com/rishabhjn13/MrVeggies/raw/main/public/screenshots/1.png",
-      "https://github.com/rishabhjn13/MrVeggies/raw/main/public/screenshots/4.png",
-      "https://github.com/rishabhjn13/MrVeggies/raw/main/public/screenshots/6.png",
-      "https://github.com/rishabhjn13/MrVeggies/raw/main/public/screenshots/5.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/login.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/signup.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/basket-modal.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/basket-detail.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/search-1.png",
+      "https://github.com/rishabhjn13/CrewBasket/raw/main/docs/screenshots/checkout-56.png"
     ],
   },
   {
@@ -154,39 +157,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "smart-parking-slot-rental-platform",
-    title: "Smart Parking Platform",
-    tagline: "Location-based parking rental and availability platform",
-    description:
-      "A full-stack platform concept for discovering, renting, and managing private parking spaces near metro stations, offices, and commercial hubs. The architecture uses a modular monolith with role-based access for users, parking owners, and administrators.",
-    year: "2026",
-    role: "Full Stack Developer",
-    status: "In Progress",
-    tags: ["Location-Based", "Booking System", "RBAC"],
-    stack: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "Prisma",
-      "Supabase",
-      "Mapbox",
-    ],
-    githubUrl:
-      "https://github.com/rishabhjn13/Smart-Parking-Slot-Rental-Availability-Platform",
-    highlights: [
-      "Designed a location-based parking discovery and reservation workflow with real-time availability",
-      "Planned role-based access for users, parking owners, and administrators with JWT authentication",
-      "Designed REST APIs and modular backend domains for users, listings, bookings, and administration",
-      "Integrated Mapbox for location-based discovery and Cloudinary for parking-slot media storage",
-    ],
-    accent: "bg-[#0f3460]",
-    accentHex: "#0f3460",
-    index: "05",
-    images: [],
-  },
-  {
     slug: "retail-demand-forecasting",
     title: "Retail Demand Forecasting",
     tagline: "End-to-end machine learning demand forecasting system",
@@ -221,4 +191,30 @@ export const projects: Project[] = [
       "https://github.com/rishabhjn13/DevelopersArena-WeeklyTasks/raw/master/Week%2012/screenshots/07_actual_vs_predicted.png",
     ],
   },
+  {
+    slug: "whisper-flow-web-ai-dictation",
+    title: "Whisper Flow (Web)",
+    tagline: "Multimodal Voice-to-Text Pipeline",
+    description:
+      "A web adaptation of Whisper Flow powered by Next.js and the Groq SDK. It transcribes or translates spoken audio using Whisper Large v3 models, then refines raw speech into clean, structured text across multiple modes with zero filler words.",
+    year: "2026",
+    role: "Full Stack Developer",
+    status: "Live",
+    tags: ["GenAI", "Speech-to-Text", "Groq"],
+    stack: ["Next.js", "TypeScript", "Groq SDK", "Whisper v3", "LLM"],
+    liveUrl: "https://whisper-web-clone.vercel.app/",
+    githubUrl: "https://github.com/rishabhjn13/whisper-flow-web",
+    highlights: [
+      "Two-Stage AI Pipeline: Processes uploaded audio through a Next.js API route (POST) powered by the Groq SDK for low-latency inference.",
+      "Transcription & Translation: Uses whisper-large-v3-turbo for English transcription and whisper-large-v3 for automatic translation.",
+      "LLM Text Refinement: Chains raw transcripts into openai/gpt-oss-20b (temperature: 0.2) to fix grammar, strip filler words, and resolve self-corrections.",
+      "Mode-Specific Prompts: Supports three distinct output modes—casual text, professional email, and concise bullet points.",
+      "Clean Error Handling: Validates uploaded audio files and gracefully handles empty transcripts or API failures."
+    ],
+    accent: "bg-[#111]",
+    accentHex: "#111111",
+    index: "02",
+    images: [],
+  },
+
 ];

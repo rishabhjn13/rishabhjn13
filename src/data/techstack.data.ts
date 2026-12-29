@@ -158,6 +158,13 @@ export const techCategories: TechCategory[] = [
     description: "Managing application data and cloud-backed storage",
     items: [
       {
+        name: "DynamoDB",
+        icon: "devicon-dynamodb-plain",
+        proficiency: "Intermediate",
+        years: 1,
+        note: "AWS NoSQL database",
+      },
+      {
         name: "PostgreSQL",
         icon: "devicon-postgresql-plain",
         proficiency: "Intermediate",
@@ -251,18 +258,18 @@ export const techCategories: TechCategory[] = [
     description: "Deploying and running applications",
     items: [
       {
+        name: "AWS",
+        icon: "devicon-amazonwebservices-plain-wordmark",
+        proficiency: "Intermediate",
+        years: 1,
+        note: "Cognito, DynamoDB & IAM",
+      },
+      {
         name: "Vercel",
         icon: "devicon-vercel-original",
         proficiency: "Advanced",
         years: 2,
         note: "Frontend & Next.js deployment",
-      },
-      {
-        name: "Docker",
-        icon: "devicon-docker-plain",
-        proficiency: "Learning",
-        years: 1,
-        note: "Containerization",
       },
       {
         name: "Linux",
