@@ -234,13 +234,13 @@ export default function Hero() {
                                 className="mb-1.5"
                                 style={{ fontFamily: "'DM Mono', monospace", fontSize: '9.5px', color: '#999', letterSpacing: '0.12em', textTransform: 'uppercase' }}
                             >
-                                Currently building
+                                Latest Project
                             </div>
                             <div className="font-medium text-[#0f0f0f] tracking-tight" style={{ fontSize: '13.5px' }}>
-                                PDF-RAG Chat App
+                               Grimoire — Voice-Enabled RAG App
                             </div>
                             <div className="mt-1" style={{ fontSize: '12px', color: '#999', lineHeight: 1.5 }}>
-                                A Retrieval-Augmented Generation chat app that lets users upload PDFs and ask natural-language questions, returning fast, context-grounded answers with reduced hallucinations.
+                               Multi-format document chat (PDF, DOCX, MD, TXT) with Gemini embeddings, Supabase vector search, streamed Groq citations, and full STT/TTS voice support.
                             </div>
                         </div>
 

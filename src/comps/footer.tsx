@@ -2,9 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { footerColumns, footerMeta } from '@/data/techstack.data';
+import type { FooterColumn, FooterMeta } from '@/lib/portfolio.data';
 
-// ─── Icons ───────────────────────────────────────────────────────────
 const GitHubIcon = () => (
     <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-current">
         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -44,8 +43,13 @@ const socialIcons: Record<string, React.ReactNode> = {
     Email: <MailIcon />,
 };
 
-// ─── Footer ──────────────────────────────────────────────────────────
-export default function Footer() {
+export default function Footer({
+    footerColumns,
+    footerMeta,
+}: {
+    footerColumns: FooterColumn[];
+    footerMeta: FooterMeta;
+}) {
     const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return (
@@ -54,53 +58,29 @@ export default function Footer() {
             style={{
                 fontFamily: "'Instrument Sans', sans-serif",
                 backgroundColor: '#0f0f0f',
-                backgroundImage: `
-          linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
-        `,
+                backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
                 backgroundSize: '80px 80px',
             }}
         >
-            {/* Noise grain overlay */}
-            <div
-                className="absolute inset-0 pointer-events-none z-0 opacity-[0.025]"
-                style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
-                }}
-            />
-
             <div className="relative z-10 max-w-[1100px] mx-auto px-8">
-
-                {/* ── Top section ── */}
                 <div className="pt-16 pb-12 grid grid-cols-1 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-12">
-
-                    {/* Brand column */}
                     <div className="flex flex-col gap-5">
-                        {/* Logo */}
                         <Link href="#home" className="flex items-center gap-2.5 w-fit group">
-                            <div className="w-[34px] h-[34px] rounded-[8px] bg-white/[0.07] border border-white/[0.1] flex items-center justify-center
-                              font-mono text-[12px] font-medium text-white tracking-tight flex-shrink-0
-                              group-hover:bg-white/[0.12] transition-all">
+                            <div className="w-[34px] h-[34px] rounded-[8px] bg-white/[0.07] border border-white/[0.1] flex items-center justify-center font-mono text-[12px] font-medium text-white tracking-tight flex-shrink-0 group-hover:bg-white/[0.12] transition-all">
                                 RJ
                             </div>
                             <div className="flex flex-col gap-0">
-                                <span className="text-[14px] font-medium text-white tracking-tight leading-[1.1]">
-                                    Rishabh Jain
-                                </span>
-                                <span className="text-[9.5px] font-normal text-white/40 tracking-[0.12em] uppercase"
-                                    style={{ fontFamily: "'DM Mono', monospace" }}>
+                                <span className="text-[14px] font-medium text-white tracking-tight leading-[1.1]">Rishabh Jain</span>
+                                <span className="text-[9.5px] font-normal text-white/40 tracking-[0.12em] uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>
                                     Full Stack Dev
                                 </span>
                             </div>
                         </Link>
 
-                        {/* Tagline */}
-                        <p className="text-white/40 leading-relaxed max-w-[240px]"
-                            style={{ fontSize: '13px', lineHeight: 1.65 }}>
+                        <p className="text-white/40 leading-relaxed max-w-[240px]" style={{ fontSize: '13px', lineHeight: 1.65 }}>
                             {footerMeta.tagline}
                         </p>
 
-                        {/* Status badge */}
                         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/[0.1] border border-green-500/20 w-fit">
                             <span className="w-1.5 h-1.5 rounded-full bg-green-500 ring-2 ring-green-500/25 animate-pulse" />
                             <span className="text-[11px] font-medium text-green-400" style={{ fontFamily: "'DM Mono', monospace" }}>
@@ -108,7 +88,6 @@ export default function Footer() {
                             </span>
                         </div>
 
-                        {/* Social icons */}
                         <div className="flex gap-2 mt-1">
                             {footerColumns
                                 .find((col) => col.heading === 'Connect')
@@ -119,8 +98,7 @@ export default function Footer() {
                                         href={link.href}
                                         target={link.href.startsWith('http') ? '_blank' : undefined}
                                         rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                        className="w-8 h-8 rounded-[8px] bg-white/[0.05] border border-white/[0.09] flex items-center justify-center
-                               text-white/50 hover:text-white hover:bg-white/[0.1] hover:border-white/[0.18] transition-all"
+                                        className="w-8 h-8 rounded-[8px] bg-white/[0.05] border border-white/[0.09] flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.1] hover:border-white/[0.18] transition-all"
                                         aria-label={link.label}
                                     >
                                         {socialIcons[link.label]}
@@ -129,13 +107,9 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Link columns (driven by data) */}
                     {footerColumns.map((col) => (
                         <div key={col.heading} className="flex flex-col gap-4">
-                            <span
-                                className="text-white/30 uppercase tracking-[0.14em]"
-                                style={{ fontFamily: "'DM Mono', monospace", fontSize: '9.5px' }}
-                            >
+                            <span className="text-white/30 uppercase tracking-[0.14em]" style={{ fontFamily: "'DM Mono', monospace", fontSize: '9.5px' }}>
                                 {col.heading}
                             </span>
                             <ul className="flex flex-col gap-2.5">
@@ -157,10 +131,8 @@ export default function Footer() {
                     ))}
                 </div>
 
-                {/* ── Divider ── */}
                 <div className="h-px bg-white/[0.07]" />
 
-                {/* ── Bottom bar ── */}
                 <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex items-center gap-4">
                         <span className="text-white/30" style={{ fontFamily: "'DM Mono', monospace", fontSize: '11px' }}>
@@ -172,11 +144,9 @@ export default function Footer() {
                         </span>
                     </div>
 
-                    {/* Scroll to top */}
                     <button
                         onClick={scrollTop}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/[0.04] border border-white/[0.08]
-                       text-white/40 hover:text-white hover:bg-white/[0.08] transition-all group"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/[0.04] border border-white/[0.08] text-white/40 hover:text-white hover:bg-white/[0.08] transition-all group"
                         style={{ fontFamily: "'DM Mono', monospace", fontSize: '11px' }}
                     >
                         Back to top
@@ -186,25 +156,6 @@ export default function Footer() {
                     </button>
                 </div>
             </div>
-
-            {/* Large watermark text */}
-            <div
-                className="absolute bottom-0 right-0 pointer-events-none select-none overflow-hidden"
-                style={{
-                    fontFamily: "'DM Serif Display', serif",
-                    fontSize: 'clamp(80px, 10vw, 140px)',
-                    lineHeight: 1,
-                    color: 'rgba(255,255,255,0.025)',
-                    letterSpacing: '-0.04em',
-                    transform: 'translateY(20%)',
-                }}
-            >
-                rishabh
-            </div>
-
-            <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
-      `}</style>
         </footer>
     );
 }
